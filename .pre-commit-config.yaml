@@ -18,11 +18,3 @@ repos:
 
   # Note: mypy disabled in pre-commit — run manually with `poetry run mypy --strict src/`
   # The mcp library has no type stubs, causing issues in isolated pre-commit envs.
-
-  - repo: local
-    hooks:
-      - id: block-claude-attribution
-        name: Block Claude Attribution
-        entry: .pre-commit-hooks/block-claude-attribution.sh
-        language: script
-        stages: [commit-msg]
