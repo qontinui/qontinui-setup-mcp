@@ -34,7 +34,7 @@ This repository follows these conventions:
 - No comments unless the *why* is non-obvious. Don't narrate what well-named code already says.
 - No backwards-compatibility shims unless explicitly requested.
 - Format with `ruff format` and lint with `ruff check`, both configured under `[tool.ruff]` in `pyproject.toml` (line length 88, rule sets `E`, `F`, `W` and `I`), and type-check with `mypy src/`, which runs strict (`[tool.mypy]` sets `strict = true`). The only Poetry dev dependency is `pre-commit`, so install ruff and mypy yourself.
-- This repository has no CI workflow and no test suite, so nothing checks a pull request automatically: run those three checks yourself before opening one. `pre-commit run --all-files` runs ruff's linter with `--fix` plus generic file checks (YAML, JSON, TOML, merge-conflict markers, large files, debug statements), but not `ruff format` and not mypy, which `.pre-commit-config.yaml` leaves out because the `mcp` library has no type stubs.
+- This repository has no CI workflow and no test suite, so no format, lint or type-check runs on a pull request automatically: run those three checks yourself before opening one. `pre-commit run --all-files` runs ruff's linter with `--fix` plus generic file checks (YAML, JSON, TOML, merge-conflict markers, large files, debug statements), but not `ruff format` and not mypy, which `.pre-commit-config.yaml` leaves out because the `mcp` library has no type stubs.
 
 ## Submitting a change
 
